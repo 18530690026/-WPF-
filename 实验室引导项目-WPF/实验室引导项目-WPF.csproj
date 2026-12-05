@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{6F2C4B91-8E3A-4C57-9A21-2D5E7C1B9F03}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>LabGuideWpf</RootNamespace>
+    <AssemblyName>实验室引导项目-WPF</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <FileAlignment>512</FileAlignment>
+    <!-- 绑定的重定向在 App.config 中显式声明，避免自动生成与手工条目冲突 -->
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <Deterministic>true</Deterministic>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <WarningLevel>4</WarningLevel>
+    <!-- CommunityToolkit.Mvvm 的源生成器需要较新的 C# 语法 -->
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- ============ Cognex VisionPro 59.2（x64，来自 Lib，运行时仍会命中 GAC） ============ -->
+    <Reference Include="Cognex.VisionPro">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.CorePlus">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.CorePlus.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Controls">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Display.Controls">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.Display.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.ToolGroup">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.ToolGroup.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.ToolGroup.Controls">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.ToolGroup.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.CalibFix">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.CalibFix.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Inspection">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.Inspection.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Inspection.Controls">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.Inspection.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.ImageFile">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.ImageFile.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.ImageProcessing">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.ImageProcessing.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.FGGigE">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.FGGigE.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Database">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.Database.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Interop.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Cognex.VisionPro.Interop.Core.dll</HintPath>
+    </Reference>
+
+    <!-- ============ MVVM 框架（CommunityToolkit.Mvvm 8.4.2，离线引用，不走 NuGet 还原） ============ -->
+    <Reference Include="CommunityToolkit.Mvvm">
+      <HintPath>Lib\CommunityToolkit.Mvvm.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Analyzer Include="..\packages\CommunityToolkit.Mvvm.8.4.2\analyzers\dotnet\roslyn4.3\cs\CommunityToolkit.Mvvm.SourceGenerators.dll" />
+
+    <!-- ============ PLC 与基础依赖 ============ -->
+    <Reference Include="S7.Net">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\S7.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Lib\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+
+    <!-- ============ WPF 基础 + WinForms 互操作 ============ -->
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+
+    <!-- 主题 -->
+    <Page Include="Themes\Colors.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Theme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+
+    <!-- 视图 -->
+    <Page Include="Views\MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\SettingWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\FindRotateCenterWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\NPointCalibrationWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\CameraConfigWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ToolBlockEditWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+
+    <!-- 视图代码后置（仅保留窗口生命周期） -->
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\SettingWindow.xaml.cs">
+      <DependentUpon>SettingWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\FindRotateCenterWindow.xaml.cs">
+      <DependentUpon>FindRotateCenterWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\NPointCalibrationWindow.xaml.cs">
+      <DependentUpon>NPointCalibrationWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\CameraConfigWindow.xaml.cs">
+      <DependentUpon>CameraConfigWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ToolBlockEditWindow.xaml.cs">
+      <DependentUpon>ToolBlockEditWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+
+    <!-- ViewModel -->
+    <Compile Include="ViewModels\LoggingViewModelBase.cs" />
+    <Compile Include="ViewModels\MainViewModel.cs" />
+    <Compile Include="ViewModels\SettingViewModel.cs" />
+    <Compile Include="ViewModels\FindRotateCenterViewModel.cs" />
+    <Compile Include="ViewModels\NPointCalibrationViewModel.cs" />
+
+    <!-- Service -->
+    <Compile Include="Services\IAppLogger.cs" />
+    <Compile Include="Services\IUiDispatcher.cs" />
+    <Compile Include="Services\IConfigService.cs" />
+    <Compile Include="Services\IVisionService.cs" />
+    <Compile Include="Services\IPlcService.cs" />
+    <Compile Include="Services\IDialogService.cs" />
+    <Compile Include="Services\IWindowService.cs" />
+
+    <!-- Model -->
+    <Compile Include="Models\LogLevel.cs" />
+    <Compile Include="Models\LogEntry.cs" />
+    <Compile Include="Models\RunState.cs" />
+
+    <!-- 控件与行为 -->
+    <Compile Include="Controls\CogDisplayHost.cs" />
+    <Compile Include="Behaviors\AutoScrollBehavior.cs" />
+    <Compile Include="Behaviors\DarkTitleBarBehavior.cs" />
+
+    <!-- 基础设施（沿用原项目，未改动算法） -->
+    <Compile Include="Common\GlobalConfig.cs" />
+    <Compile Include="Common\Ini.cs" />
+    <Compile Include="Common\PlcOperator.cs" />
+    <Compile Include="Common\Vision.cs" />
+
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="Config.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <Content Include="VPP\Identification_tb.vpp">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="VPP\NPointCalibration_tb.vpp">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- Lib 内第三方程序集由 Reference 的 HintPath 引用并随生成复制，这里声明为内容便于在解决方案中查看 -->
+    <None Include="Lib\*.dll" />
+  </ItemGroup>
+
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

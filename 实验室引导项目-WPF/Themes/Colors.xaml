@@ -1,0 +1,65 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================================
+         调色板：工业浅色 + 深藏青头部
+         所有颜色集中在这里，改主题只需要改本文件
+         ============================================================ -->
+
+    <!-- 底色 / 面 -->
+    <SolidColorBrush x:Key="PageBrush"            Color="#FFF4F6FA" />
+    <SolidColorBrush x:Key="SurfaceBrush"         Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="SurfaceAltBrush"      Color="#FFFAFBFD" />
+    <SolidColorBrush x:Key="HeaderBrush"          Color="#FFF7F9FC" />
+    <SolidColorBrush x:Key="CardBorderBrush"      Color="#FFE3E8F0" />
+    <SolidColorBrush x:Key="LineBrush"            Color="#FFEDF1F6" />
+    <SolidColorBrush x:Key="BorderStrongBrush"    Color="#FFCFD8E3" />
+
+    <!-- 文字 -->
+    <SolidColorBrush x:Key="TextBrush"            Color="#FF0F172A" />
+    <SolidColorBrush x:Key="SubTextBrush"         Color="#FF5B6B82" />
+    <SolidColorBrush x:Key="MutedBrush"           Color="#FF95A1B4" />
+
+    <!-- 主色（蓝） -->
+    <SolidColorBrush x:Key="PrimaryBrush"         Color="#FF2563EB" />
+    <SolidColorBrush x:Key="PrimaryHoverBrush"    Color="#FF1D4ED8" />
+    <SolidColorBrush x:Key="PrimaryPressBrush"    Color="#FF1E40AF" />
+    <SolidColorBrush x:Key="PrimarySoftBrush"     Color="#FFEEF4FF" />
+    <SolidColorBrush x:Key="PrimarySoftHoverBrush" Color="#FFE0EBFF" />
+
+    <!-- 中性交互色 -->
+    <SolidColorBrush x:Key="SecondaryHoverBrush"  Color="#FFF2F6FB" />
+    <SolidColorBrush x:Key="SecondaryPressBrush"  Color="#FFE6EEF8" />
+    <SolidColorBrush x:Key="DisabledBrush"        Color="#FFCBD5E1" />
+    <SolidColorBrush x:Key="DisabledSoftBrush"    Color="#FFF4F6F9" />
+
+    <!-- 语义色 -->
+    <SolidColorBrush x:Key="SuccessBrush"         Color="#FF12A150" />
+    <SolidColorBrush x:Key="SuccessSoftBrush"     Color="#FFECFDF3" />
+    <SolidColorBrush x:Key="WarnBrush"            Color="#FFD97706" />
+    <SolidColorBrush x:Key="WarnSoftBrush"        Color="#FFFFF7E8" />
+    <SolidColorBrush x:Key="DangerBrush"          Color="#FFDC2626" />
+    <SolidColorBrush x:Key="DangerSoftBrush"      Color="#FFFEF2F2" />
+    <SolidColorBrush x:Key="IdleBrush"            Color="#FF94A3B8" />
+
+    <!-- 顶部深色带 -->
+    <LinearGradientBrush x:Key="HeaderBandBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF0E2A47" Offset="0" />
+        <GradientStop Color="#FF16456E" Offset="0.55" />
+        <GradientStop Color="#FF1B5285" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="HeaderBandTextBrush"      Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="HeaderBandSubTextBrush"   Color="#B8CBE0" />
+    <SolidColorBrush x:Key="HeaderBandPillBrush"      Color="#26FFFFFF" />
+    <SolidColorBrush x:Key="HeaderBandPillBorderBrush" Color="#33FFFFFF" />
+
+    <!-- 滚动条 -->
+    <SolidColorBrush x:Key="ScrollThumbBrush"      Color="#FFC6D1DF" />
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#FF9FAFC4" />
+
+    <!-- 字体 -->
+    <FontFamily x:Key="UiFont">Microsoft YaHei UI, Microsoft YaHei, Segoe UI, SimSun</FontFamily>
+    <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, Microsoft YaHei UI, SimSun</FontFamily>
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+</ResourceDictionary>
